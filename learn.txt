@@ -1,0 +1,12 @@
+venv ~ seperate envirment
+
+all projects same packages
+
+A > Flask 2
+b flask 3
+
+pip install flask sqlalchemy pymsql openai PyPDF2 python-docx
+
+a- step's - setup
+2- database connection
+3- 
