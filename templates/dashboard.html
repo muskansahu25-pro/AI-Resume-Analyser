@@ -7,7 +7,7 @@
     <h3>Resume Analyser</h3>
 
     <form method="POST" enctype="multipart/form-data">
-        <textarea name="resyme" placeholder="Paste your resume(optional)"></textarea>
+        <textarea name="resume" placeholder="Paste your resume(optional)"></textarea>
         <p>Or upload file:</p>
         <input type="file" name="file">
         <input name="role" placeholder="What do you want to become? (e.g Backend Engineer)" required>
@@ -25,27 +25,27 @@
     <h3>Skills</h3>
     <ul>
         {% for s in result.get("skills", []) %}
-        <li {{ s }} ></li>
+        <li>{{ s }}</li>
         {% endfor %}
     </ul>
     <h3>Missing Skills</h3>
     <ul>
         {% for s in result.get("missing_skills", []) %}
-        <li {{ s }} ></li>
+        <li>{{ s }}</li>
         {% endfor %}
     </ul>
 
     <h3>Roadmap</h3>
     <ul>
-        {% for s in result.get("Roadmap", []) %}
-        <li {{ s }} ></li>
+        {% for s in result.get("roadmap", []) %}
+        <li>{{ s }}</li>
         {% endfor %}
     </ul>
 
      <h3>Interview Questions List</h3>
     <ul>
         {% for s in result.get("interview_questions", []) %}
-        <li {{ s }} ></li>
+        <li>{{ s }}</li>
         {% endfor %}
     </ul>
 

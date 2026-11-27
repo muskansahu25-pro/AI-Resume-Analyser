@@ -1,14 +1,25 @@
+import os
+from dotenv import load_dotenv
 from sqlalchemy import create_engine
+from sqlalchemy.engine import URL
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-DATABASE_URL = "mysql+mysqldb://q8RRj2hfPhtFxgi.root:AIFwbXdlFBx0sVL5@gateway01.ap-northeast-1.prod.aws.tidbcloud.com:4000/test"
-# DATABASE_URL = "mysql+mysqldb://q8RRj2hfPhtFxgi.root:AIFwbXdlFBx0sVL5@gateway01"
+load_dotenv()
+
+DATABASE_URL = URL.create(
+    drivername="mysql+mysqldb",
+    username=os.getenv("DB_USER"),
+    password=os.getenv("DB_PASSWORD"),
+    host=os.getenv("DB_HOST"),
+    port=int(os.getenv("DB_PORT", 4000)),
+    database=os.getenv("DB_NAME"),
+)
 
 engine = create_engine(
     DATABASE_URL,
     pool_pre_ping=True,
     connect_args={
-        "ssl":{
+        "ssl": {
             "ca": "/etc/ssl/certs/ca-certificates.crt"
         }
     }

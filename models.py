@@ -8,13 +8,13 @@ class User(Base):
     email = Column(String(100), unique=True)
     password = Column(String(100))
     
-class Reports(Base):
+class Report(Base):
     __tablename__="reports"
     
     id = Column(Integer, primary_key=True)
     user_id = Column(Integer, ForeignKey("users.id"))
     resume_text = Column(Text)
-    result = Column(Text)
+    results = Column(Text)
     
 Base.metadata.create_all(bind=engine)
 
