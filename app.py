@@ -1,3 +1,4 @@
+from werkzeug.security import generate_password_hash, check_password_hash
 from flask import Flask, render_template, request, redirect, session
 from db import Base, engine, SessionLocal
 import models
@@ -36,7 +37,7 @@ def signup():
         if existing_user:
             return "User already exists"
         
-        user = models.User(email=email, password=password)
+        user = models.User(email=email, password=generate_password_hash(password))
         db.add(user)
         db.commit()
         
@@ -53,10 +54,10 @@ def login():
         email = request.form.get("email")
         password = request.form.get("password")
         
-        user = db.query(models.User).filter_by(email=email, password=password).first()
+        user = db.query(models.User).filter_by(email=email).first()
         
         
-        if user:
+        if user and check_password_hash(user.password, password):
             session["user"] = user.email
             return redirect("/dashboard")
         else:
